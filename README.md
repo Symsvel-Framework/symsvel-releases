@@ -17,3 +17,5 @@ Les alertes signalent des versions disponibles. Elles ne déclenchent aucune ins
 Chaque heure, GitHub Actions relève les tags stables X.Y.Z ou vX.Y.Z des dépôts publics listés dans `announce.py`. Le premier relevé initialise `versions.json` sans notification. Les suivants regroupent les progressions vers la dernière version de chaque composant. Une préversion, un retrait de tag ou une modification des notes seules ne déclenchent aucune annonce.
 
 Mainteneurs, indiquez dans les notes du dépôt source les changements, le niveau d’urgence, les incompatibilités, les migrations et les commandes nécessaires. Publiez le tag stable uniquement lorsque la version est prête. Ajoutez les nouveaux composants dans `REPOS`. Pour vérifier hors ligne, lancez `python3 -m unittest -v`.
+
+Les annonces reprennent un extrait (1 400 caractères et 60 lignes maximum) des notes publiques si la release correspondante figure parmi les 30 dernières lors du relevé. À défaut, le lien du tag reste disponible.

@@ -35,7 +35,16 @@ def main():
             versions[name] = new
             prefix = "v" if "v" + new in values else ""
             link = f"https://github.com/Symsvel-Framework/symsvel-{name}/releases/tag/{prefix}{new}"
-            changes.append(f"- **{name}** · {old or 'nouveau'} → [{new}]({link})")
+            entry = f"- **{name}** · {old or 'nouveau'} → [{new}]({link})"
+            if not first:
+                releases = json.loads(gh("api", f"repos/Symsvel-Framework/symsvel-{name}/releases?per_page=30") or "[]")
+                body = next((r.get("body") or "" for r in releases if r["tag_name"] == prefix + new
+                             and not r["draft"] and not r["prerelease"]), "").strip()
+                if body:
+                    # Render upstream prose as literal text, without mentions or embedded HTML.
+                    excerpt = body[:1400].replace("\r", "").replace("\t", " ")
+                    entry += "\n\n" + "\n".join("      " + line for line in excerpt.splitlines()[:60]) + "\n"
+            changes.append(entry)
     if not versions:
         raise RuntimeError("Empty version index")
     if not changes:
@@ -48,7 +57,7 @@ def main():
         notes += ("\n\nConsultez les liens pour les détails, ruptures, correctifs et migrations. "
                   "Vérifiez la compatibilité des dépendances en préproduction avant "
                   "d’exécuter `symsvel update` pour les paquets du projet. "
-                  "La CLI et les interfaces se mettent à jour séparément.\n")
+                  "La CLI se met à jour séparément.\n")
         existing = gh("release", "list", "--limit", "100", "--json", "tagName", "--jq", ".[].tagName")
         if tag not in existing.splitlines():
             gh("release", "create", tag, "--title", f"SymSvel · Versions stables ({len(changes)})", "--notes", notes)

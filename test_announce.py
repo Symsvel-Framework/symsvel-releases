@@ -18,9 +18,11 @@ class Tests(unittest.TestCase):
                 a.main()
                 a.main()
                 gh.assert_not_called()
+            gh.side_effect = ['[{"tag_name":"v1.0.1","body":"Migration requise","draft":false,"prerelease":false}]', "", ""]
             with patch.object(a, "tags", return_value=["v1.0.1"]):
                 a.main()
                 a.main()
-                self.assertEqual(gh.call_count, 2)
+                self.assertEqual(gh.call_count, 3)
                 self.assertEqual(gh.call_args.args[:2], ("release", "create"))
+                self.assertIn("Migration requise", gh.call_args.args[-1])
                 self.assertIn("1.0.0 → [1.0.1]", gh.call_args.args[-1])
