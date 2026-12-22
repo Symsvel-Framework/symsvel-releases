@@ -19,9 +19,9 @@
   "module-mails": "1.1.0",
   "module-menus": "1.0.0",
   "module-roles": "1.0.2",
-  "module-settings": "1.0.3",
+  "module-settings": "1.1.0",
   "module-tracking": "1.0.0",
   "module-two-factor": "1.0.3",
   "module-users": "1.2.0",
-  "tooling": "1.6.0"
+  "tooling": "1.7.0"
 }
